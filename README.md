@@ -30,5 +30,17 @@ https://medium.com/@sachinverma_78701/mastering-flyway-with-spring-boot-the-ulti
 
 ---
 
+### JMeter test plan
+
+Start the application with `.\mvnw.cmd spring-boot:run` (Java 17 required), then run Apache JMeter 5.6.3 or later:
+
+```powershell
+jmeter -n -t jmeter\demo-controller.jmx -l results.jtl
+```
+
+The plan follows the controller order: list, get by ID, and create users, then repeat for products. The ID requests use the first item returned by each list; both lists must be nonempty (the default Flyway migration seeds them). Each request expects HTTP 200 and a failure stops that thread. Each iteration creates a user and product in the database; use a test database and clean up records as appropriate.
+
+Override defaults with JMeter properties, for example `-Jhost=localhost -Jport=8080 -Jprotocol=http -Jthreads=2 -Jloops=3 -Jramp_up=1`. Defaults are one thread, one loop, and a one-second ramp-up. Use a new results filename for each run.
+
 
 

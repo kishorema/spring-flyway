@@ -30,6 +30,33 @@ https://medium.com/@sachinverma_78701/mastering-flyway-with-spring-boot-the-ulti
 
 ---
 
+### Live database metrics
+
+The app exposes HikariCP connection-pool and Hibernate statistics at
+`http://localhost:8080/actuator/prometheus`. Prometheus scrapes these metrics every
+5 seconds, and Grafana provisions a live database dashboard automatically.
+
+1. Start the Spring Boot app with `mvn spring-boot:run`.
+2. In a second PowerShell window, set a Grafana admin password and start the
+   monitoring stack:
+
+   ```powershell
+   $env:GRAFANA_ADMIN_PASSWORD = "choose-a-password"
+   docker compose up -d
+   ```
+
+3. Sign in at `http://localhost:3000` with username `admin` and the password you
+   set above. Open **Dashboards → Spring Flyway → Spring Flyway Database Metrics**.
+4. Use the app endpoints (for example, `http://localhost:8080/api/products`) to
+   generate database activity and see it appear on the dashboard.
+
+Prometheus is available at `http://localhost:9090`. Stop the monitoring services
+with `docker compose down`; add `--volumes` to also remove their stored metrics.
+The Actuator exposure is intended for local development; protect the metrics
+endpoint before deploying the app to an untrusted network.
+
+---
+
 ### JMeter test plan
 
 Start the application with `.\mvnw.cmd spring-boot:run` (Java 17 required), then run Apache JMeter 5.6.3 or later:

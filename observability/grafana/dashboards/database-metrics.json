@@ -99,7 +99,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum(hibernate_sessions_open)",
+          "expr": "sum(hibernate_sessions_open_total) - sum(hibernate_sessions_closed_total)",
           "legendFormat": "Open sessions",
           "refId": "A"
         },
@@ -138,6 +138,6 @@
   "timezone": "browser",
   "title": "Spring Flyway Database Metrics",
   "uid": "spring-flyway-db",
-  "version": 1,
+  "version": 3,
   "weekStart": ""
 }

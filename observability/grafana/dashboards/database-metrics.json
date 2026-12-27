@@ -118,6 +118,138 @@
       ],
       "title": "Hibernate database activity",
       "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 8
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "sum(rate(hikaricp_connections_acquire_seconds_sum[5m])) / sum(rate(hikaricp_connections_acquire_seconds_count[5m]))",
+          "legendFormat": "Acquisition",
+          "refId": "A"
+        },
+        {
+          "editorMode": "code",
+          "expr": "sum(rate(hikaricp_connections_usage_seconds_sum[5m])) / sum(rate(hikaricp_connections_usage_seconds_count[5m]))",
+          "legendFormat": "Connection usage",
+          "refId": "B"
+        },
+        {
+          "editorMode": "code",
+          "expr": "sum(rate(hikaricp_connections_creation_seconds_sum[5m])) / sum(rate(hikaricp_connections_creation_seconds_count[5m]))",
+          "legendFormat": "Connection creation",
+          "refId": "C"
+        }
+      ],
+      "title": "Average HikariCP connection latency",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 8
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "sum(rate(hikaricp_connections_acquire_seconds_count[5m]))",
+          "legendFormat": "Acquisitions/s",
+          "refId": "A"
+        }
+      ],
+      "title": "Connection acquisition rate",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 8
+      },
+      "id": 5,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "sum(increase(hikaricp_connections_timeout_total[5m]))",
+          "legendFormat": "Timeouts (last 5m)",
+          "refId": "A"
+        }
+      ],
+      "title": "HikariCP connection timeouts (last 5m)",
+      "type": "timeseries"
     }
   ],
   "refresh": "5s",
@@ -138,6 +270,6 @@
   "timezone": "browser",
   "title": "Spring Flyway Database Metrics",
   "uid": "spring-flyway-db",
-  "version": 3,
+  "version": 4,
   "weekStart": ""
 }

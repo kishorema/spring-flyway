@@ -47,6 +47,8 @@ docker compose up -d
 
 Grafana is at `http://localhost:3000` (username `admin`, password `admin`); Prometheus is at `http://localhost:9090`. These fixed credentials are for trusted local development only; change them before exposing Grafana beyond your machine. Grafana stores its initialized credentials in the `grafana-data` volume, so changing the Compose setting does not override an existing password. To reset an existing instance to the documented password, run `docker compose exec grafana grafana cli admin reset-admin-password admin`. Open **Dashboards → Spring Flyway → Spring Flyway Database Metrics** and use the API to generate database activity. The Actuator metrics endpoint is intended for local development and should be protected before exposing the app to an untrusted network.
 
+The dashboard includes active, idle, waiting, and maximum pool size; average acquisition, usage, and connection-creation latency; the connection acquisition rate; and connection timeouts over the last five minutes. Latency and rate charts use a five-minute Prometheus window, so they become informative after enough scrapes and database activity.
+
 `docker compose down` stops all services while preserving named volumes. `docker compose down --volumes` also deletes the PostgreSQL data and stored monitoring data.
 
 ## JMeter test plan

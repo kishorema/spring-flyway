@@ -10,7 +10,7 @@
     </TestPlan>
     <hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Ordered operations">
-        <stringProp name="ThreadGroup.num_threads">${__P(threads,11)}</stringProp>
+        <stringProp name="ThreadGroup.num_threads">${__P(threads,15)}</stringProp>
         <stringProp name="ThreadGroup.ramp_time">${__P(ramp_up,0.1)}</stringProp>
         <longProp name="ThreadGroup.duration">180</longProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">false</boolProp>

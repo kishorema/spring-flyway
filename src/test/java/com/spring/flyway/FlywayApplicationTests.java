@@ -53,6 +53,10 @@ class FlywayApplicationTests {
                                 "hikaricp_connections_active",
                                 "hikaricp_connections_idle",
                                 "hikaricp_connections_max",
+                                "hikaricp_connections_acquire_seconds_count",
+                                "hikaricp_connections_usage_seconds_count",
+                                "hikaricp_connections_creation_seconds_count",
+                                "hikaricp_connections_timeout_total",
                                 "hibernate_sessions_open",
                                 "hibernate_transactions_total",
                                 "hibernate_statements_total"));

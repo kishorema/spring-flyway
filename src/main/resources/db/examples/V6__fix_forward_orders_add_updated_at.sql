@@ -19,10 +19,10 @@
 
 -- Fix-forward: suppose V5 created column with wrong name 'total_cost'
 -- This migration renames it back to 'total_price'.
--- (H2 ALTER COLUMN RENAME syntax shown below)
+-- (PostgreSQL ALTER TABLE RENAME COLUMN syntax shown below)
 
--- In H2, renaming a column is done with:
--- ALTER TABLE orders ALTER COLUMN total_cost RENAME TO total_price;
+-- In PostgreSQL, renaming a column is done with:
+-- ALTER TABLE orders RENAME COLUMN total_cost TO total_price;
 -- Since our V5 already used the correct name, we add a useful
 -- improvement instead to demonstrate the "go forward" principle:
 
